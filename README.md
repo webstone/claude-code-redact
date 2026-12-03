@@ -4,7 +4,7 @@
 
 **Every key a developer pastes into Claude Code goes to the model and stays in a session file on disk. redact swaps it for a placeholder inside Claude Code before the model reads it, keeps the placeholder in the conversation rows the session file stores, and puts the real value back only inside file edits. Zero network reach.**
 
-Site: [redact.aidojo.si](https://redact.aidojo.si). It is a Claude Code [mod](https://code.claude.com/docs/en/plugins/mods/overview): a plugin of TypeScript function hooks that runs in the Claude Code process.
+Site: [redact.webstone.io](https://redact.webstone.io) (fork of [karanb192/claude-code-redact](https://github.com/karanb192/claude-code-redact)). It is a Claude Code [mod](https://code.claude.com/docs/en/plugins/mods/overview): a plugin of TypeScript function hooks that runs in the Claude Code process.
 
 ## What happens
 
@@ -27,7 +27,7 @@ The same value gets the same placeholder for the whole session. When Claude late
 ## Install
 
 ```
-claude plugin marketplace add karanb192/claude-code-redact
+claude plugin marketplace add webstone/claude-code-redact
 claude plugin install redact@claude-code-redact
 ```
 

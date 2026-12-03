@@ -5,16 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>redact for Claude Code</title>
 <meta name="description" content="A Claude Code mod that swaps secrets and PII for placeholders before the model reads them, keeps file edits working, and never leaves the machine.">
-<link rel="canonical" href="https://redact.aidojo.si/">
+<link rel="canonical" href="https://redact.webstone.io/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="redact for Claude Code">
 <meta property="og:description" content="Secrets and PII become placeholders before Claude reads them. Edits still work. Nothing leaves the machine.">
-<meta property="og:url" content="https://redact.aidojo.si/">
-<meta property="og:image" content="https://redact.aidojo.si/social-preview.png">
+<meta property="og:url" content="https://redact.webstone.io/">
+<meta property="og:image" content="https://redact.webstone.io/social-preview.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="redact for Claude Code">
 <meta name="twitter:description" content="Secrets and PII become placeholders before Claude reads them. Edits still work. Nothing leaves the machine.">
-<meta name="twitter:image" content="https://redact.aidojo.si/social-preview.png">
+<meta name="twitter:image" content="https://redact.webstone.io/social-preview.png">
 <meta name="description" content="A Claude Code mod that swaps secrets and opt-in PII for placeholders before the model reads them and before the session file keeps them. No network and no model call; an optional gitleaks detector runs the local binary.">
 <style>
 :root {
@@ -179,7 +179,7 @@ footer a:hover { text-decoration: underline; }
     <nav class="nav">
       <a href="#catches">Rules</a>
       <a href="#limits">Limits</a>
-      <a href="https://github.com/karanb192/claude-code-redact">GitHub</a>
+      <a href="https://github.com/webstone/claude-code-redact">GitHub</a>
     </nav>
   </div>
 </header>
@@ -192,7 +192,7 @@ footer a:hover { text-decoration: underline; }
     <p class="lede">Paste a key into Claude Code and it goes to the model and into a session file on disk. <strong>redact swaps it for a placeholder inside Claude Code first, with no network reach.</strong></p>
 
     <div class="copybox">
-      <pre id="install"><span class="p">$ </span>claude plugin marketplace add karanb192/claude-code-redact
+      <pre id="install"><span class="p">$ </span>claude plugin marketplace add webstone/claude-code-redact
 <span class="p">$ </span>claude plugin install redact@claude-code-redact</pre>
       <button class="copy" type="button" id="copy-btn" aria-label="Copy install commands">Copy</button>
     </div>
@@ -234,7 +234,7 @@ footer a:hover { text-decoration: underline; }
 <section id="catches">
   <div class="wrap">
     <h2>What it catches</h2>
-    <p class="muted">34 built-in rules, plus the optional gitleaks rules. Each one has a fake example and a public source in <a href="https://github.com/karanb192/claude-code-redact/blob/main/plugins/redact/RULES.md">RULES.md</a>. Any rule can be switched off by id.</p>
+    <p class="muted">34 built-in rules, plus the optional gitleaks rules. Each one has a fake example and a public source in <a href="https://github.com/webstone/claude-code-redact/blob/main/plugins/redact/RULES.md">RULES.md</a>. Any rule can be switched off by id.</p>
     <div class="catch">
       <div class="group secrets">
         <h3>Secrets <span class="tag">always on, 25 rules</span></h3>
@@ -303,7 +303,7 @@ footer a:hover { text-decoration: underline; }
         <li>Users can disable a plugin they installed themselves. Org-wide enforcement needs managed settings: see the <a href="https://code.claude.com/docs/en/plugins/mods/admin">plugin admin docs</a>.</li>
         <li>Read the five-line threat model and the hook code before rollout: about 580 lines, plus the rule files.</li>
       </ul>
-      <a class="cta" href="https://github.com/karanb192/claude-code-redact">Read the code on GitHub</a>
+      <a class="cta" href="https://github.com/webstone/claude-code-redact">Read the code on GitHub</a>
     </div>
   </div>
 </section>
@@ -312,8 +312,9 @@ footer a:hover { text-decoration: underline; }
 <footer>
   <div class="wrap">
     <div class="links">
-      <a href="https://github.com/karanb192/claude-code-redact">GitHub</a>
+      <a href="https://github.com/webstone/claude-code-redact">GitHub</a>
       <a href="https://code.claude.com/docs/en/plugins/mods/overview">Claude Code mods docs</a>
+      <span>Fork of <a href="https://github.com/karanb192/claude-code-redact">karanb192/claude-code-redact</a></span>
       <span>MIT license</span>
       <span>Built with mod-builder from <a href="https://github.com/karanb192/claude-code-mods">claude-code-mods</a></span>
     </div>
@@ -323,7 +324,7 @@ footer a:hover { text-decoration: underline; }
 <script>
 (function () {
   var btn = document.getElementById('copy-btn');
-  var text = 'claude plugin marketplace add karanb192/claude-code-redact\nclaude plugin install redact@claude-code-redact';
+  var text = 'claude plugin marketplace add webstone/claude-code-redact\nclaude plugin install redact@claude-code-redact';
   function done(ok) {
     btn.textContent = ok ? 'Copied' : 'Press Cmd+C';
     setTimeout(function () { btn.textContent = 'Copy'; }, 1800);

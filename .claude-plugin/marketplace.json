@@ -3,8 +3,8 @@
   "name": "claude-code-redact",
   "description": "A Claude Code mod that redacts secrets and PII before Claude reads them and before the transcript stores them.",
   "owner": {
-    "name": "Karan Bansal",
-    "url": "https://github.com/karanb192"
+    "name": "Webstone",
+    "url": "https://github.com/webstone"
   },
   "plugins": [
     {

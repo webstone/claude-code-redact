@@ -57,7 +57,7 @@ The full per-hit list is in `tools/fp-corpus-results.md` at the repo root. The 6
 One session: `claude --plugin-dir ./plugins/redact`. To keep it:
 
 ```
-claude plugin marketplace add karanb192/claude-code-redact
+claude plugin marketplace add webstone/claude-code-redact
 claude plugin install redact@claude-code-redact
 ```
 
