@@ -98,7 +98,7 @@ The same secret gets the same placeholder across rows, edits and compaction summ
 
 Secrets, always on: AWS access keys and secret keys, GitHub, GitLab, Slack tokens and webhooks, Stripe live keys, SendGrid, Twilio, Google API keys and OAuth secrets, Anthropic, OpenAI, Hugging Face, npm and PyPI tokens, Azure storage keys, JWTs, PEM private keys (complete or truncated), database and mail, file transfer and directory URLs with a password, `Authorization` header values, generic `password=` / `api_key=` style assignments, and any of the prefix-shaped tokens above wrapped in base64.
 
-PII, opt-in with `pii: true`: email, payment cards (Luhn), India Aadhaar (Verhoeff), US SSN, IBAN (mod-97), India PAN, Belgian national number (mod-97), Dutch BSN (eleven test, only after its name), phone numbers.
+PII, opt-in with `pii: true`: email (not `user@host` logins after `ssh` and the like, nor `host:path` targets), payment cards (Luhn), India Aadhaar (Verhoeff), US SSN, IBAN (mod-97), India PAN, Belgian national number (mod-97), Dutch BSN (eleven test, only after its name), phone numbers.
 
 Every rule, with its id, a fake example and its source: [`RULES.md`](plugins/redact/RULES.md).
 

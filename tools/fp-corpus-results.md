@@ -2,9 +2,9 @@
 
 Rerun: `node tools/fp-corpus.mjs`
 
-- Date: 2026-12-03T13:49:54.527Z
+- Date: 2026-12-05T12:34:45.918Z
 - Node: v26.3.0
-- Rules: plugins/redact/hooks/rules.ts, 34 rules, sha256 prefix 9cf8a04a1c75d58b
+- Rules: plugins/redact/hooks/rules.ts, 34 rules, sha256 prefix 7ba02286d2c359db
 - Corpus: 11 public repositories at pinned commits, shallow-fetched into /tmp/redact-fp-corpus
 - Scanned: 42836 text files, 51442316 bytes (49.1 MB); files over 2 MB, binary files (null byte) and .git skipped
 - Per-file timeout: 15 s; wall time 0.8 s with 8 worker threads
@@ -62,17 +62,17 @@ Every secret hit below was opened at its line and labelled by hand. Labels live 
 
 ## Skipped files
 
-- changesets/changesets: 12 binary, 0 over 2 MB, 0 timed out, 0 errors; slowest file packages/cli/CHANGELOG.md at 22 ms
+- changesets/changesets: 12 binary, 0 over 2 MB, 0 timed out, 0 errors; slowest file packages/apply-release-plan/src/index.test.ts at 11 ms
 - psf/requests: 5 binary, 1 over 2 MB, 0 timed out, 0 errors; slowest file ext/requests-logo.svg at 39 ms
-- spf13/cobra: 1 binary, 0 over 2 MB, 0 timed out, 0 errors; slowest file completions_test.go at 5 ms
-- GoogleCloudPlatform/microservices-demo: 23 binary, 1 over 2 MB, 0 timed out, 0 errors; slowest file src/paymentservice/package-lock.json at 9 ms
-- docker/awesome-compose: 44 binary, 0 over 2 MB, 0 timed out, 0 errors; slowest file elasticsearch-logstash-kibana/logstash/nginx.log at 55 ms
+- spf13/cobra: 1 binary, 0 over 2 MB, 0 timed out, 0 errors; slowest file command_test.go at 6 ms
+- GoogleCloudPlatform/microservices-demo: 23 binary, 1 over 2 MB, 0 timed out, 0 errors; slowest file src/paymentservice/package-lock.json at 11 ms
+- docker/awesome-compose: 44 binary, 0 over 2 MB, 0 timed out, 0 errors; slowest file elasticsearch-logstash-kibana/logstash/nginx.log at 76 ms
 - tldr-pages/tldr: 11 binary, 0 over 2 MB, 0 timed out, 0 errors; slowest file contributing-guides/style-guide.md at 2 ms
-- twbs/bootstrap: 115 binary, 0 over 2 MB, 0 timed out, 0 errors; slowest file package-lock.json at 29 ms
+- twbs/bootstrap: 115 binary, 0 over 2 MB, 0 timed out, 0 errors; slowest file dist/css/bootstrap.rtl.css.map at 24 ms
 - highlightjs/cdn-release: 2 binary, 0 over 2 MB, 0 timed out, 0 errors; slowest file build/highlight.js at 18 ms
-- auth0/node-jsonwebtoken: 0 binary, 0 over 2 MB, 0 timed out, 0 errors; slowest file CHANGELOG.md at 2 ms
-- panva/jose: 2 binary, 0 over 2 MB, 0 timed out, 0 errors; slowest file CHANGELOG.md at 6 ms
-- motdotla/dotenv: 1 binary, 0 over 2 MB, 0 timed out, 0 errors; slowest file package-lock.json at 19 ms
+- auth0/node-jsonwebtoken: 0 binary, 0 over 2 MB, 0 timed out, 0 errors; slowest file CHANGELOG.md at 3 ms
+- panva/jose: 2 binary, 0 over 2 MB, 0 timed out, 0 errors; slowest file package-lock.json at 6 ms
+- motdotla/dotenv: 1 binary, 0 over 2 MB, 0 timed out, 0 errors; slowest file package-lock.json at 18 ms
 
 ## Secret hits
 

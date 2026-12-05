@@ -210,6 +210,17 @@ function emailPlausible(v: string): boolean {
   return !local.endsWith('.') && !local.includes('..') && !FILE_TLDS.has(tld)
 }
 
+// a login command earlier in the same shell segment: `ssh root@host.example.com` names a login, not an address.
+// ssh-keygen and other ssh-* tools are not listed: `ssh-keygen -C` takes a real address.
+const REMOTE_LOGIN = /(?:^|[\s;&|(`'"\/])(?:ssh|scp|sftp|rsync|mosh|ssh-copy-id|sshfs|autossh)[ \t][^\n;&|`]*$|(?:^|\s)ProxyJump[ \t=][^\n]*$/
+const LOGIN_LOOKBACK = 512
+
+function notRemoteLogin(text: string, at: number): boolean {
+  // at is where the match starts, the separator before the address included
+  const lineStart = text.lastIndexOf('\n', at) + 1
+  return !REMOTE_LOGIN.test(text.slice(Math.max(lineStart, at - LOGIN_LOOKBACK), at + 1))
+}
+
 function digitsOf(v: string): string {
   return v.replace(/\D/g, '')
 }
@@ -478,10 +489,13 @@ export const RULES: readonly Rule[] = [
     id: 'email',
     label: 'EMAIL',
     kind: 'pii',
-    // a colon or slash before the local part means URL userinfo (user:token@host), not an address
-    pattern: /(?:^|mailto:|[^\w.%+\/:-])([A-Za-z0-9][A-Za-z0-9._%+-]{0,63}@(?:[A-Za-z0-9-]{1,63}\.){1,8}[A-Za-z]{2,24})\b/gm,
+    // a colon or slash before the local part means URL userinfo (user:token@host), not an address;
+    // a colon right after the host means host:path for scp, rsync or git (git@github.com:o/r.git).
+    // (?!\.?[\w-]) keeps the domain from backtracking to a shorter one in front of that colon.
+    pattern: /(?:^|mailto:|[^\w.%+\/:-])([A-Za-z0-9][A-Za-z0-9._%+-]{0,63}@(?:[A-Za-z0-9-]{1,63}\.){1,8}[A-Za-z]{2,24})\b(?!\.?[\w-])(?!:\S)/gm,
     group: 1,
     verify: emailPlausible,
+    before: notRemoteLogin,
     source: 'https://www.rfc-editor.org/rfc/rfc5322#section-3.4.1',
   },
   {
