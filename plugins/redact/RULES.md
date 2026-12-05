@@ -54,7 +54,7 @@ After the rules above, `scan()` makes one decode pass. It takes up to 200 runs o
 
 | id | label | kind | what it catches | example that matches | source |
 | --- | --- | --- | --- | --- | --- |
-| `email` | `EMAIL` | pii | Email address; skips URL userinfo (`user:token@host`) and asset names like `icon@2x.png` | `jane.doe@example.com` | [RFC 5322](https://www.rfc-editor.org/rfc/rfc5322#section-3.4.1) |
+| `email` | `EMAIL` | pii | Email address; skips URL userinfo (`user:token@host`), asset names like `icon@2x.png`, `host:path` targets (`git@github.com:o/r.git`, scp, rsync) and `user@host` logins after `ssh`, `scp`, `sftp`, `rsync`, `mosh`, `ssh-copy-id`, `sshfs`, `autossh` or `ProxyJump` in the same shell segment | `jane.doe@example.com` | [RFC 5322](https://www.rfc-editor.org/rfc/rfc5322#section-3.4.1) |
 | `payment-card` | `CARD` | pii | 13 to 19 digit card number starting 2 to 6, plain or with one kind of separator, checked with Luhn | `4111 1111 1111 1111` | [Luhn algorithm](https://en.wikipedia.org/wiki/Luhn_algorithm) |
 | `aadhaar` | `AADHAAR` | pii | India Aadhaar: 12 digits starting 2 to 9, optional 4-4-4 grouping, checked with Verhoeff | `2345 6789 0124` | [UIDAI](https://uidai.gov.in/en/my-aadhaar/about-your-aadhaar.html) |
 | `us-ssn` | `SSN` | pii | US SSN as `xxx-xx-xxxx`; skips area 000, 666 and 900 to 999, group 00, serial 0000 and known published numbers | `234-56-7890` | [SSA](https://www.ssa.gov/employer/randomization.html) |

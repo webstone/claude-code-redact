@@ -591,8 +591,33 @@ const PII_CASES: Case[] = [
       { text: 'mail jane.doe@example.com today', value: 'jane.doe@example.com' },
       { text: 'contact: test+tag@sub.example.org', value: 'test+tag@sub.example.org' },
       { text: 'From: <a_b-c@mail.example.co.in>', value: 'a_b-c@mail.example.co.in' },
+      // ssh-keygen -C takes a real address: only login commands are exempt
+      { text: 'ssh-keygen -t ed25519 -C "jan.peeters@example.be"', value: 'jan.peeters@example.be' },
+      // a colon followed by a space is prose, not the host:path of scp or git
+      { text: 'Contact: jan.peeters@example.be: call first', value: 'jan.peeters@example.be' },
+      { text: 'mail jan.peeters@example.be. Thanks', value: 'jan.peeters@example.be' },
+      // a shell separator ends the ssh command
+      { text: 'ssh pillar.lan uptime; mail jan.peeters@example.be', value: 'jan.peeters@example.be' },
+      { text: 'set up ssh keys\nmail jan.peeters@example.be', value: 'jan.peeters@example.be' },
     ],
-    negatives: ['icon@2x.png', 'ssh user@localhost', 'npm i @scope/pkg@1.2.3', '@Component decorator'],
+    negatives: [
+      'icon@2x.png',
+      'ssh user@localhost',
+      'npm i @scope/pkg@1.2.3',
+      '@Component decorator',
+      // user@host logins and host:path targets are not addresses
+      'ssh root@pillar.lan',
+      'sudo ssh -p 2222 deploy@git.example.io uptime',
+      'ssh -J jump@bastion.example.net root@internal',
+      'ssh-copy-id -i ~/.ssh/id_ed25519.pub root@pillar.lan',
+      'mosh deploy@git.example.io',
+      '"command": "ssh root@pillar.lan uptime"',
+      '  ProxyJump jump@bastion.example.net',
+      'scp f.txt root@host.example.com:/tmp',
+      'rsync -av ./ backup@nas.home.arpa:/srv',
+      'git clone git@github.com:o/r.git',
+      'sshfs root@pillar.lan:/srv /mnt',
+    ],
   },
   {
     id: 'payment-card',
